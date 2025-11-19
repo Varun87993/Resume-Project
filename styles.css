@@ -1,0 +1,220 @@
+/* Basic reset and typography */
+* {
+   box-sizing: border-box;
+    margin: 0; 
+    padding: 0;
+   }
+:root{
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --accent: #0a84ff;
+  --muted: #6b7280;
+  --dark: #0f1724;
+}
+body{ 
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; 
+  background: var(--bg); 
+  color: var(--dark); 
+  line-height:1.5; 
+}
+.container{
+   width: min(1100px, 92%);
+    margin: 0 auto; 
+  }
+
+/* Header */
+.site-header{
+   background: white; 
+   box-shadow: 0 1px 6px rgba(16,24,40,0.06);
+    position: sticky; top: 0; z-index: 40;
+   }
+.header-inner{
+   display:flex;
+    align-items:center; 
+    justify-content:space-between;
+     padding: 14px 0;
+     }
+.logo{ 
+  font-size:1.25rem;
+   font-weight:700;
+   }
+.main-nav{ 
+  display:flex;
+   gap:1rem;
+   }
+.main-nav .nav-link{ 
+  text-decoration:none;
+   color:var(--muted);
+    padding:8px 12px;
+     border-radius:8px;
+     }
+.main-nav .nav-link:hover{
+   color:var(--accent); 
+   background: rgba(10,132,255,0.06);
+   }
+.main-nav .nav-link.active{ 
+  color: white; 
+  background: var(--accent); 
+}
+.menu-toggle{
+   display:none;
+    background:none;
+     border: none;
+      font-size:1.2rem;
+     }
+
+/* Hero / Main */
+.main{
+   padding: 28px 0 80px;
+   }
+.hero{ 
+  display:grid; 
+  grid-template-columns: 1fr 320px;
+   gap:28px; align-items:start;
+   }
+.hero-left h2{ 
+  font-size:1.6rem;
+   margin-bottom:12px; 
+  }
+.accent{
+   color: var(--accent);
+   }
+.intro{ 
+  color:var(--muted); 
+  margin-bottom:14px; 
+}
+.quote{
+   font-style:italic;
+    margin:10px 0 18px; 
+    color:var(--muted);
+   }
+.cta-row{ 
+  display:flex; gap:12px;
+ }
+.btn{
+   display:inline-block;
+    padding:10px 16px;
+     text-decoration:none;
+      border-radius:8px; 
+      background:var(--accent);
+       color:white;
+       }
+.btn.ghost{
+   background:transparent;
+    color:var(--accent);
+     border:1px solid rgba(10,132,255,0.12);
+     }
+
+.hero-right{
+   text-align:center; 
+  }
+.profile-photo{ 
+  width:200px; height:200px;
+   object-fit:cover; 
+   border-radius:12px;
+    display:block;
+     margin:0 auto 12px;
+     }
+.basic-card{ 
+  background:var(--card);
+   padding:12px;
+    border-radius:10px;
+     box-shadow: 0 6px 18px rgba(16,24,40,0.06); 
+    }
+
+/* Cards */
+.cards{
+   display:flex;
+    gap:16px;
+     margin-top:24px;
+     }
+.card{
+  background:var(--card); 
+  padding:16px;
+   border-radius:10px; 
+   box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+    flex:1;
+   }
+
+/* Resume page specifics */
+.resume-page .info-table{ 
+  width:100%;
+   border-collapse:collapse;
+   margin-bottom:18px; 
+  }
+.info-table th{ 
+  text-align:left;
+   width:160px;
+    padding:8px;
+     color:var(--muted);
+     }
+.info-table td{
+   padding:8px;
+   }
+.timeline{ 
+  list-style:none;
+ }
+.skill-grid{ 
+  display:grid;
+   grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap:8px; 
+  }
+.skill{ 
+  background:rgba(10,132,255,0.06);
+   padding:8px; 
+   border-radius:8px;
+    text-align:center;
+   }
+.job{ 
+  background:var(--card);
+   padding:12px;
+    border-radius:8px;
+     margin-bottom:12px;
+     }
+.muted{ 
+  color:var(--muted);
+   font-size:0.95rem;
+   }
+
+/* Contact form */
+.contact-page form{
+   display:flex;
+    flex-direction:column;
+     gap:8px; max-width:640px;
+     }
+label{
+   font-size:0.95rem; 
+  }
+input, textarea{ 
+  padding:10px;
+   border-radius:8px;
+    border:1px solid #e6e9ee;
+   }
+input:focus, textarea:focus{ 
+  outline: none;
+   box-shadow: 0 6px 18px rgba(10,132,255,0.06);
+    border-color: var(--accent);
+   }
+#formMessage{
+   margin-top:8px; 
+   color:var(--muted);
+   }
+
+/* Footer */
+.site-footer{ 
+  background:white;
+   padding:18px 0;
+    border-top:1px solid #eef2f6; 
+    margin-top:28px;
+   }
+.site-footer a{
+   color:var(--accent);
+   }
+
+/* Responsive */
+@media(max-width:900px){
+  .hero{ grid-template-columns: 1fr; }
+  .main-nav{ display:none; }
+  .menu-toggle{ display:block; }
+  .cards{ flex-direction:column; }
+}
